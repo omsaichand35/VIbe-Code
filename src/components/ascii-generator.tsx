@@ -1,6 +1,7 @@
 'use client';
 
-import { useEffect, useRef, useState, useActionState } from 'react';
+import { useEffect, useRef, useState } from 'react';
+import { useActionState } from 'react';
 import { useFormStatus } from 'react-dom';
 import { Download, Loader2, Sparkles, Wand2 } from 'lucide-react';
 import { createAsciiArt, type FormState } from '@/app/actions';
