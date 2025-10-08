@@ -32,7 +32,7 @@ const initialState: FormState = {
 function SubmitButton() {
   const { pending } = useFormStatus();
   return (
-    <Button type="submit" className="w-full sm:w-auto" disabled={pending} variant="outline">
+    <Button type="submit" className="w-full sm:w-auto" disabled={pending}>
        {pending ? (
         <>
           <Loader2 className="mr-2 h-4 w-4 animate-spin" />
@@ -115,6 +115,9 @@ export function AsciiGenerator() {
                   <SelectItem value="Standard">Standard</SelectItem>
                   <SelectItem value="Block">Block</SelectItem>
                   <SelectItem value="Banner">Banner</SelectItem>
+                  <SelectItem value="Slant">Slant</SelectItem>
+                  <SelectItem value="Ghost">Ghost</SelectItem>
+                  <SelectItem value="Graffiti">Graffiti</SelectItem>
                 </SelectContent>
               </Select>
             </div>

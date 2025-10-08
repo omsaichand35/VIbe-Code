@@ -5,7 +5,7 @@ import figlet from 'figlet';
 
 const schema = z.object({
   text: z.string().min(1, { message: 'Text cannot be empty.' }).max(20, {message: "Text can't be longer than 20 characters."}),
-  style: z.enum(['Standard', 'Block', 'Banner']),
+  style: z.enum(['Standard', 'Block', 'Banner', 'Slant', 'Ghost', 'Graffiti']),
 });
 
 export interface FormState {
