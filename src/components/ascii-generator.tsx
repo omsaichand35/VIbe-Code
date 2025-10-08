@@ -1,7 +1,7 @@
 'use client';
 
-import { useEffect, useRef } from 'react';
-import { useFormState, useFormStatus } from 'react-dom';
+import { useEffect, useRef, useActionState } from 'react';
+import { useFormStatus } from 'react-dom';
 import { Download, Loader2, Sparkles, Wand2 } from 'lucide-react';
 import { createAsciiArt, type FormState } from '@/app/actions';
 import { Button } from '@/components/ui/button';
@@ -49,7 +49,7 @@ function SubmitButton() {
 }
 
 export function AsciiGenerator() {
-  const [state, formAction] = useFormState(createAsciiArt, initialState);
+  const [state, formAction] = useActionState(createAsciiArt, initialState);
   const { toast } = useToast();
   const formRef = useRef<HTMLFormElement>(null);
 
