@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useRef, useActionState } from 'react';
+import { useEffect, useRef, useState, useActionState } from 'react';
 import { useFormStatus } from 'react-dom';
 import { Download, Loader2, Sparkles, Wand2 } from 'lucide-react';
 import { createAsciiArt, type FormState } from '@/app/actions';
@@ -45,6 +45,31 @@ function SubmitButton() {
         </>
       )}
     </Button>
+  );
+}
+
+function AnimatedAsciiArt({ text }: { text: string }) {
+  const [displayedText, setDisplayedText] = useState('');
+
+  useEffect(() => {
+    setDisplayedText('');
+    if (text) {
+      let i = 0;
+      const interval = setInterval(() => {
+        setDisplayedText(text.slice(0, i + 1));
+        i++;
+        if (i >= text.length) {
+          clearInterval(interval);
+        }
+      }, 10);
+      return () => clearInterval(interval);
+    }
+  }, [text]);
+
+  return (
+    <pre className="text-sm text-accent whitespace-pre-wrap break-words">
+      <code>{displayedText}</code>
+    </pre>
   );
 }
 
@@ -99,7 +124,7 @@ export function AsciiGenerator() {
                 placeholder="Type 'yibe code' or anything else..."
                 className="min-h-[100px] font-code"
                 required
-                maxLength={20}
+                maxLength={8}
               />
               {state.fieldErrors?.text && (
                   <p className="text-sm text-destructive">{state.fieldErrors.text}</p>
@@ -147,9 +172,7 @@ export function AsciiGenerator() {
         <CardContent className="flex-grow flex items-center justify-center">
           {state.asciiArt ? (
             <ScrollArea className="w-full h-full max-h-[300px] rounded-md border bg-muted/50 p-4">
-              <pre className="text-sm text-accent whitespace-pre-wrap break-words">
-                <code>{state.asciiArt}</code>
-              </pre>
+              <AnimatedAsciiArt text={state.asciiArt} />
             </ScrollArea>
           ) : (
             <div className="flex flex-col items-center justify-center text-center text-muted-foreground p-8">
