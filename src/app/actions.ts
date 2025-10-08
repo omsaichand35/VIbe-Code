@@ -11,7 +11,7 @@ const schema = z.object({
 export interface FormState {
   message: string;
   asciiArt?: string;
-  error?: boolean;
+  errorType?: 'validation' | 'generation';
   fieldErrors?: {
     text?: string[];
     style?: string[];
@@ -30,7 +30,7 @@ export async function createAsciiArt(
   if (!validatedFields.success) {
     return {
       message: 'Please check your input.',
-      error: true,
+      errorType: 'validation',
       fieldErrors: validatedFields.error.flatten().fieldErrors,
     };
   }
@@ -40,7 +40,7 @@ export async function createAsciiArt(
     if (!result.asciiArt) {
         return {
             message: 'AI failed to generate art. Try a different input.',
-            error: true
+            errorType: 'generation'
         }
     }
     return {
@@ -50,7 +50,7 @@ export async function createAsciiArt(
   } catch (e) {
     return {
       message: 'An unexpected error occurred. Please try again.',
-      error: true,
+      errorType: 'generation',
     };
   }
 }

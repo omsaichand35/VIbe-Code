@@ -54,14 +54,14 @@ export function AsciiGenerator() {
   const formRef = useRef<HTMLFormElement>(null);
 
   useEffect(() => {
-    if (state.error && state.message) {
+    if (state.errorType && state.message) {
       toast({
         variant: 'destructive',
-        title: 'Error',
+        title: state.errorType === 'validation' ? 'Validation Error' : 'Generation Failed',
         description: state.message,
       });
     }
-    if (!state.error && state.asciiArt) {
+    if (!state.errorType && state.asciiArt) {
         // Reset form on success
         formRef.current?.reset();
     }
