@@ -19,7 +19,7 @@ export default function Home() {
       </main>
       <footer className="flex items-center justify-center p-4 border-t border-border/40">
         <p className="text-sm text-muted-foreground">
-          Powered by Generative AI
+          Powered by OscAr
         </p>
       </footer>
     </div>
