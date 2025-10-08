@@ -1,11 +1,11 @@
 'use server';
 
-import { generateAsciiArt } from '@/ai/flows/generate-ascii-art';
 import { z } from 'zod';
+import figlet from 'figlet';
 
 const schema = z.object({
   text: z.string().min(1, { message: 'Text cannot be empty.' }).max(100, {message: "Text can't be longer than 100 characters."}),
-  style: z.enum(['standard', 'block', 'banner']),
+  style: z.enum(['Standard', 'Block', 'Banner']),
 });
 
 export interface FormState {
@@ -36,20 +36,30 @@ export async function createAsciiArt(
   }
 
   try {
-    const result = await generateAsciiArt(validatedFields.data);
-    if (!result.asciiArt) {
-        return {
-            message: 'AI failed to generate art. Try a different input.',
-            errorType: 'generation'
-        }
-    }
+    const { text, style } = validatedFields.data;
+    const asciiArt = await new Promise<string>((resolve, reject) => {
+        figlet.text(text, { font: style as figlet.Fonts, width: 80, whitespaceBreak: true }, (err, data) => {
+            if (err) {
+                console.log('Something went wrong...');
+                console.dir(err);
+                return reject('Failed to generate ASCII art.');
+            }
+            if (data) {
+                resolve(data);
+            } else {
+                reject('Failed to generate ASCII art.');
+            }
+        });
+    });
+
     return {
       message: 'Success!',
-      asciiArt: result.asciiArt,
+      asciiArt: asciiArt,
     };
   } catch (e) {
+    const message = e instanceof Error ? e.message : 'An unexpected error occurred. Please try again.';
     return {
-      message: 'An unexpected error occurred. Please try again.',
+      message,
       errorType: 'generation',
     };
   }

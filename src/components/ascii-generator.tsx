@@ -106,14 +106,14 @@ export function AsciiGenerator() {
             </div>
             <div className="space-y-2">
               <Label htmlFor="style-select">Style</Label>
-              <Select name="style" defaultValue="standard">
+              <Select name="style" defaultValue="Standard">
                 <SelectTrigger id="style-select" className="w-full">
                   <SelectValue placeholder="Select a style" />
                 </SelectTrigger>
                 <SelectContent>
-                  <SelectItem value="standard">Standard</SelectItem>
-                  <SelectItem value="block">Block</SelectItem>
-                  <SelectItem value="banner">Banner</SelectItem>
+                  <SelectItem value="Standard">Standard</SelectItem>
+                  <SelectItem value="Block">Block</SelectItem>
+                  <SelectItem value="Banner">Banner</SelectItem>
                 </SelectContent>
               </Select>
             </div>
