@@ -32,8 +32,8 @@ const initialState: FormState = {
 function SubmitButton() {
   const { pending } = useFormStatus();
   return (
-    <Button type="submit" className="w-full sm:w-auto" disabled={pending}>
-      {pending ? (
+    <Button type="submit" className="w-full sm:w-auto" disabled={pending} variant="outline">
+       {pending ? (
         <>
           <Loader2 className="mr-2 h-4 w-4 animate-spin" />
           Generating...
@@ -82,7 +82,7 @@ export function AsciiGenerator() {
 
   return (
     <div className="grid gap-8 md:grid-cols-2">
-      <Card className="shadow-lg">
+      <Card className="shadow-lg bg-card/60 border-border/40 backdrop-blur-sm">
         <CardHeader>
           <CardTitle>Create Your ASCII Art</CardTitle>
           <CardDescription>
@@ -125,7 +125,7 @@ export function AsciiGenerator() {
         </form>
       </Card>
 
-      <Card className="shadow-lg flex flex-col">
+      <Card className="shadow-lg flex flex-col bg-card/60 border-border/40 backdrop-blur-sm">
         <CardHeader className="flex flex-row items-center justify-between">
           <div className="space-y-1.5">
             <CardTitle>Generated Art</CardTitle>
@@ -144,13 +144,13 @@ export function AsciiGenerator() {
         <CardContent className="flex-grow flex items-center justify-center">
           {state.asciiArt ? (
             <ScrollArea className="w-full h-full max-h-[300px] rounded-md border bg-muted/50 p-4">
-              <pre className="text-sm text-foreground whitespace-pre-wrap break-words">
+              <pre className="text-sm text-accent whitespace-pre-wrap break-words">
                 <code>{state.asciiArt}</code>
               </pre>
             </ScrollArea>
           ) : (
             <div className="flex flex-col items-center justify-center text-center text-muted-foreground p-8">
-              <Sparkles className="h-12 w-12 mb-4" />
+              <Sparkles className="h-12 w-12 mb-4 text-accent" />
               <p>Your generated art will be displayed here.</p>
             </div>
           )}
