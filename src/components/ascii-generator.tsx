@@ -99,6 +99,7 @@ export function AsciiGenerator() {
                 placeholder="Type 'yibe code' or anything else..."
                 className="min-h-[100px] font-code"
                 required
+                maxLength={20}
               />
               {state.fieldErrors?.text && (
                   <p className="text-sm text-destructive">{state.fieldErrors.text}</p>
@@ -143,7 +144,7 @@ export function AsciiGenerator() {
         <CardContent className="flex-grow flex items-center justify-center">
           {state.asciiArt ? (
             <ScrollArea className="w-full h-full max-h-[300px] rounded-md border bg-muted/50 p-4">
-              <pre className="text-sm text-foreground whitespace-pre-wrap break-all">
+              <pre className="text-sm text-foreground whitespace-pre-wrap break-words">
                 <code>{state.asciiArt}</code>
               </pre>
             </ScrollArea>
